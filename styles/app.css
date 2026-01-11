@@ -1,0 +1,459 @@
+/* Mini reset / Il existe une alternative appelé "Normalize.CSS" qui fait la même chose*/
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    outline: none;
+}
+    
+ :root {
+    --font-main: 'Poppins', sans-serif;
+    --font-brand: 'Pacifico', cursive;
+
+    --color-primary: #448665;
+    --color-primary-dark: #065e22;
+
+    --color-white: #fff;
+    --color-light-grey: #f5f5f5;
+    --color-light-grey2: #b9c4e917;
+    
+    --color-text: #444;
+    --color-black: #333;
+
+    --radial-gradient-background: radial-gradient(#fff, #ffd6d66b);
+    --radial-gradient-button: linear-gradient(80deg, #25b041, #065e22);
+    --radial-gradient-button-hover: linear-gradient(80deg, #065e22, #25b041);
+
+    --box-shadow-color: rgba(40, 39, 39, 0.286);
+    --box-shadow-button: rgba(137, 78, 233, 0.324);
+
+    --spacing-section: 3rem;
+    --border-radius: 8px;
+    --transition-fast: 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth; /*Adoucie le scroll de la page en cliquant sur le lien ancre*/
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: 1rem; /* 1rem = 16px; */
+    line-height: 1.6;
+}
+/* Typographie */
+h1, h2, h3, h4, h5, h6 {
+        text-align: center;
+        font-weight: 600; /*Le niveau de gras*/
+        color: var(--color-black)
+}
+h1{
+    font-size: 2.5rem;
+}
+h2 {
+    font-size: 2rem;
+}
+h3 {
+    font-size: 1.5rem;
+}
+h4 {
+    font-size: 1.25rem;
+}
+h5 {
+    font-size: 1.125rem;
+}
+h6 {
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--radial-gradient-button);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: white;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    box-shadow: 0 5px 15px var(--box-shadow-button);
+}
+
+.btn-primary:hover {
+    background: var(--radial-gradient-button-hover);    
+}
+
+.w-100 {
+    width: 100%;
+}
+
+section {
+    padding: 4rem 2rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;    
+}
+
+/* Approche orientée Mobile First */
+/* ---------------Mobile--------------- */
+
+.navbar .container #navbar-checkbox, .navbar-list {
+    display: none;
+}
+.navbar{
+    background-color: var(--color-white);
+    box-shadow: .5rem .5rem 1rem var(--box-shadow-color);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+}
+.navbar .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .container #navbar-checkbox:checked + .navbar-list {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: var(--color-primary-dark);
+    border-radius: 0% 0% 2% 2%;
+    flex-direction: column;
+    position: absolute;
+    margin-top: 21rem;
+    width: 100%;
+    left: 0;
+    padding-left: 1.2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    gap: 1rem;
+}
+
+.navbar .container .navbar-list a {
+    color: var(--color-white)
+}
+.navbar .container .navbar-Logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+.navbar .container .navbar-Logo span {
+    font-size: 1.5rem;
+    font-family: var(--font-brand);
+    color: var(--color-black);
+}
+.navbar .container .navbar-Logo img {
+    width: 30px;
+    height: 30px;
+}
+
+.navbar .container label {
+    font-size: 1.5rem;
+}
+#hero-section {
+    background: var(--radial-gradient-background);
+}
+#hero-section .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+#hero-section .container .img-box {
+    order: 1;
+}
+#hero-section .container .img-box img {
+    width: 100%;
+    height: auto;
+}
+#hero-section .container .text-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 2rem;
+    order: 2;
+}
+#hero-section .container .text-box .btn-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+#hero-section .container .img-box .JESUISJOLIE {
+    background-color: rgb(5, 255, 130);
+    font-family: var(--font-brand);
+    z-index: 0;
+}
+#hero-section .container .img-box .JESUISJOLIE span {
+    position: absolute;
+    width: 30vw;
+    font-size: 5.9vw;
+    rotate: -40deg;
+}
+#about-me-section {
+    background-color: var(--color-white);
+}
+#about-me-section .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+}
+#about-me-section .container .img-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#about-me-section .container .img-box img {
+    width: 100%;
+    height: auto;
+}
+#about-me-section .container .text-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+}
+#services-section {
+    background-color: var(--color-light-grey2);
+}
+
+#services-section .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+#services-section .container article {
+    background: var(--color-light-grey2);
+    padding: 3rem 2rem;
+    border-radius: 2rem;
+    box-shadow: 0 .1rem .1rem var(--color-black);
+    border-top: .1rem solid var(--color-black);
+    border-bottom: .1rem solid var(--color-black);
+    transition: .5s ease;
+    z-index: 10;
+}
+
+#services-section .container article:hover {
+    box-shadow: .1rem .2rem 0.01rem var(--color-black);
+    transform: scale(1.02);
+    background-color: var(--color-white);
+}
+#highlight-section {
+    background: var(--radial-gradient-background);
+    border: solid;
+}
+#highlight-section .container{
+    display: grid;
+    grid-template-rows: 2fr 1fr;    
+}
+#highlight-section .container img {
+    width: 100%;
+    height: auto;
+}
+#highlight-section .container h2 {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: -2rem;
+    margin-right: -0.5rem;
+}
+#area-services-section {
+    background-color: var(--color-white);
+}
+#area-services-section .container{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+#area-services-section .container .map-box{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 2rem;
+}
+#area-services-section .container .map-box iframe {
+    height: 400px;
+    border: 0;
+}
+#appointment-section {
+    background: linear-gradient(to right, #3b7bb31f, #22e7f11c);
+}
+#appointment-section .container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+#contact-section{
+    background: var(--radial-gradient-background);
+}
+#contact-section .container{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-bottom: 1rem;
+}
+#contact-section .container .text-box a, address{
+    color: var(--color-black);
+}
+
+#contact-section .container .form-box div{
+    display: flex;
+    flex-direction: column;
+}
+#contact-section .container .form-box div label{
+    color: var(--color-black);
+}
+#contact-section .container .form-box div input[type=text], input[type=email], input[type=tel]{
+    font-size: 15px;
+    border: 1px solid;
+    border-color: rgb(184, 183, 183);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;   
+}
+#contact-section .container .form-box div input:focus-visible{
+    border-color: rgba(0, 0, 0, 0);
+    outline: solid 2px;
+    outline-color: orange;
+}
+#contact-section .container .form-box div textarea{
+    height: 10rem;
+    font-size: 15px;
+    border: 1px solid;
+    border-color: rgb(184, 183, 183);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+#contact-section .container .form-box div textarea:focus-visible{
+    border-color: rgba(0, 0, 0, 0);
+    outline: solid 2px;
+    outline-color: orange;
+}
+#footer-section {
+    padding-top: 1rem;
+    z-index: 1;
+    width: 100%;
+    box-shadow:  0rem -.3rem 1rem var(--box-shadow-color);
+}
+#footer-section .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#footer-section .container div a, p{
+color: var(--color-black);
+}
+#footer-section .container .all-rights-reserved{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------Tablet------------ */
+/* En partant du plus petit et en arrivant à une largeur minimal de 768px, applique tout ce qui se trouve dans les accolades. */
+@media screen and (min-width: 768px) {
+    /* Après le clique du Checked intéragit avec navbar-list */
+    .navbar .container #navbar-checkbox:checked + .navbar-list {
+        padding-left: 2.8rem;
+    }
+    #hero-section .container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }   
+    #hero-section .container .img-box {
+    order: 2;
+    }
+    #hero-section .container .img-box .JESUISJOLIE span {
+    position: absolute;
+    width: 75vw;
+    font-size: 2.9vw;
+    rotate: 0deg;
+    margin-top: 38vw;
+    margin-left: 6vw;
+    }
+    #hero-section .container .text-box {
+    order: 1;
+    }
+    #about-me-section .container{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    #services-section .container{
+        width: 70%;
+    }
+    #highlight-section .container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 15rem;
+    }
+    #highlight-section .container img{
+        order: 2;
+    }
+    #highlight-section .container h2{
+        text-align: left;
+        order: 1;
+    }
+}
+
+
+/* -----------PC--------------- */
+@media screen and (min-width: 992px) {
+    .navbar .container label {
+        display: none;
+    }
+    .navbar .container .navbar-list {
+        display: flex;
+        /* gap: 2rem; */
+        justify-content: space-evenly;
+        align-content: center;
+        width: 70%;
+
+    }
+    .navbar .container .navbar-list a {
+        color: var(--color-black);
+    }
+    #hero-section .container .text-box .btn-box {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+    }
+    h1{
+        font-size: 3.3rem;
+    }
+    h2 {
+        font-size: 3rem;
+    }
+    #services-section .container{
+        /* display: flex;
+        justify-content: space-evenly; */
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 90%;
+        gap: 5rem;
+    }
+    #contact-section .container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        align-self: center;
+        
+    }
+}
